@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FAQ Accordion</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="faq-container">
+    <h1>Class Reviews</h1>
+    
+    <div class="faq">
+      <div class="question">Which part are you on javascript?</div>
+      <div class="answer">I'm on DOM Manipulation.</div>
+    </div>
+
+    <div class="faq">
+      <div class="question">Do you do revision on it?</div>
+      <div class="answer">Yes…
+         <div class="question">Can I go through it again?</div>
+      <div class="answer">Yes, you can so far you are a student.</div>
+    </div>
+  </div>
+
+  <script src="FAQ.js"></script>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .accordion-container {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .accordion-item {
+      border-bottom: 1px solid #ddd;
+      padding: 15px 0;
+      cursor: pointer;
+    }
+
+    .accordion-question {
+      font-weight: bold;
+    }
+
+    .accordion-answer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      padding-left: 10px;
+    }
+
+    .accordion-item.active .accordion-answer {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="accordion-container">
+    <h1>Frequently Asked Q & A</h1>
+
+    <div class="accordion-item">
+      <div class="accordion-question">What is the full meaning of DOM?</div>
+<div class="accordion-answer">It stands for Document Object Model.</div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-question">What are the branches of DOM?</div>
+      <div class="accordion-answer">div class, p tag, span and so on.</div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-question">What is the code for selecting an elements?</div>
+      <div class="accordion-answer">The mostly used ones are: getElementById & also getElementByClassName.</div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-question">How do I create elements?</div>
+      <div class="accordion-answer">document.createElement()</div>
+    </div>
+
+    <div class="accordion-item">
+      <div class="accordion-question">How do I add page?</div>
+      <div class="accordion-answer">appendChild() & prependChild().</div>
+    </div>
+  </div>
+    <div class="accordion-item">
+      <div class="accordion-question">What's the difference between append & prependChid?</div>
+      <div class="accordion-answer">appendChild()Adds to the end of class & prependChild()adds to the beginning of the class.</div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-question">How do I remove elements?</div>
+      <div class="accordion-answer">remove()- "deletes the element from the page".</div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-question">What's the code for changing content?</div>
+      <div class="accordion-answer">div.textContent = "Hello" & div.innerHtml = "<b>Hello</b>".</div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-question">How do I work with classes?</div>
+      <div class="accordion-answer">classList.add() & classList.remove().</div>
+    </div>
+
+  <script>
+    const items = document.querySelectorAll('.accordion-item');
+
+    items.forEach(item => {
+      item.addEventListener('click', () => {
+        items.forEach(i => {
+          if (i !== item) i.classList.remove('active');
+        });
+        item.classList.toggle('active');
+});
+    });
+  </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FAQ Section</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .faq-section {
+      max-width: 600px;
+      margin: auto;
+    }
+
+    .faq-box {
+      border-bottom: 1px solid #ccc;
+      padding: 15px 0;
+      cursor: pointer;
+    }
+
+    .faq-question {
+      font-weight: bold;
+    }
+
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: max-height 0.3s ease, opacity 0.3s ease;
+      padding-left: 10px 0;
+    }
+
+    .faq-box.active .faq-answer {
+      max-height: 200px;
+      opacity: 1;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="faq-section">
+    <h1>Assignment Preview</h1>
+
+    <div class="faq-box">
+      <div class="faq-question"> FAQ Accordion Component</div>
+      <div class="faq-answer">Build an FAQ section where each question can expand or collapse 
+        to show its answer. Only one answer should be open at a time. 
+        Clicking an already open question should close it</div>
+      </div>
+ 
+    <div class="faq-box">
+      <div class="faq-question"> Image Gallery with Lightbox Preview</div>
+      <div class="faq-answer">Create an image gallery where clicking any image opens a 
+        full screen preview (lightbox). Users should be able to navigate to the next and previous images inside the lightbox</div>
+      </div>
+
+      <script>
+const boxes = document.querySelectorAll('.faq-box');
+
+  boxes.forEach(box => {
+    box.addEventListener('click', () => {
+
+    boxes.forEach(b => {
+      if (b !== box) b.classList.remove('active');
+    });
+
+    box.classList.toggle('active');
+  });
+});
+      </script>
+
+
